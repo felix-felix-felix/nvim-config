@@ -9,7 +9,6 @@ return {
         highlight = { enable = true },
         indent = { enable = true },
       })
-      
       -- Treesitter-based folding
       vim.o.foldmethod = "expr"
       vim.o.foldexpr = "nvim_treesitter#foldexpr()"
