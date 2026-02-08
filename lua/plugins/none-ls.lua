@@ -5,21 +5,38 @@ return {
 
     null_ls.setup({
       sources = {
-        null_ls.builtins.formatting.stylua,
-        null_ls.builtins.formatting.black,
-        null_ls.builtins.formatting.isort,
-        null_ls.builtins.completion.spell,
-        -- Add Prettier for Docker Compose / YAML files
-        null_ls.builtins.formatting.prettier.with({
-          filetypes = { "yaml" }, -- affects *.yml and *.yaml (including docker-compose)
-          extra_args = { "--tab-width", "2" },
+        -- Lua
+        null_ls.builtins.formatting.stylua.with({
+          command = vim.fn.expand("~/.local/bin/stylua"),
         }),
+
+        -- Shell / KornShell
+        null_ls.builtins.formatting.shfmt.with({
+          command = vim.fn.expand("~/.local/bin/shfmt"),
+          filetypes = { "sh", "ksh" },
+        }),
+
+        -- YAML
+        null_ls.builtins.formatting.yamlfmt.with({
+          command = vim.fn.expand("~/.local/bin/yamlfmt"),
+        }),
+
+        null_ls.builtins.completion.spell,
       },
     })
 
-    vim.keymap.set("n", "<leader>gf", function()
-      vim.lsp.buf.format({ async = true })
-    end, {})
+    if vim.fn.executable("perltidy") == 1 then
+      null_ls.register({
+        name = "perltidy",
+        method = null_ls.methods.FORMATTING,
+        filetypes = { "perl" },
+        generator = null_ls.generator({
+          command = vim.fn.expand("~/.local/bin/perltidy"),
+          args = { "-q" },
+          to_stdin = true,
+        }),
+      })
+    end
   end,
 }
 

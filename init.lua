@@ -76,7 +76,6 @@ end, {
         return { "catppuccin", "kanagawa", "kanagawa-dragon" }
     end,
 })
--- in your init.lua
 vim.opt.guicursor = {
   -- Insert mode: vertical bar, custom highlight group
   "i:ver25-CursorInsert",
@@ -98,7 +97,3 @@ vim.api.nvim_create_autocmd("InsertLeave", {
     vim.cmd [[ set nocursorline ]]
   end,
 })
-vim.keymap.set("n", "<leader>r", function()
-  require("fcts.markdown").run_shell_block()
-end, { desc = "Run shell block (optionally in tmux session)" })
-

@@ -15,18 +15,13 @@ return {
 			require("mason-lspconfig").setup({
 				ensure_installed = {
 					"lua_ls",
-					"pyright",
-					"clangd",
-					"cmake",
-					"sqlls",
-					"bashls",
-					"docker_compose_language_service",
-          "postgrestools",
+          --"bashls",           -- Bash/ksh shell
+          --"perlnavigator",    -- Perl
 				},
 				automatic_installation = true,
 			})
 
-			local capabilities = require("cmp_nvim_lsp").default_capabilities()
+      local capabilities = require("cmp_nvim_lsp").default_capabilities()
 			local lspconfig = require("lspconfig")
 
 			require("mason-lspconfig").setup_handlers({
@@ -34,23 +29,6 @@ return {
 				function(server_name)
 					lspconfig[server_name].setup({
 						capabilities = capabilities,
-					})
-				end,
-				-- Custom handler for clangd
-				["clangd"] = function()
-					lspconfig.clangd.setup({
-						capabilities = capabilities,
-						cmd = {
-							"clangd",
-							"--background-index",
-							"--clang-tidy",
-							"--header-insertion=iwyu",
-							"--completion-style=detailed",
-							"--query-driver=/usr/bin/gcc",
-							--"--extra-arg=-I/mnt/ros/include",
-							--"--extra-arg=-I/mnt/ros/usr_include",
-							--"--extra-arg=-I/lsp-include/eigen3",
-						},
 					})
 				end,
 			})
